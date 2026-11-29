@@ -46,7 +46,7 @@ A modern and refreshed timetable application for Zespół Szkół Technicznych i
 
 ## 🔌 Public API
 
-A read-only JSON API is served under `/api/v1`. No key is needed, CORS is open to every origin and upstream data is cached for 15 minutes like the rest of the app. Responses carry an `ETag`, so polling with `If-None-Match` gets a cheap `304`. The full reference is generated from the OpenAPI 3.1 document: open `/api/v1/docs` for the interactive version.
+A read-only JSON API is served under `/api/v1`. No key is needed, CORS is open to every origin and upstream data is cached for two hours like the rest of the app. Responses carry an `ETag`, so polling with `If-None-Match` gets a cheap `304`. The full reference is generated from the OpenAPI 3.1 document: open `/api/v1/docs` for the interactive version.
 
 `type` is `class`, `teacher` or `room`, `id` is the numeric Optivum id from `/api/v1/timetables`. `day` accepts `0`-`6` (Monday first), English weekday names, `today` and `tomorrow`. Timetable, day, now and hours endpoints also take `hours=short` or `hours=custom&shortenFrom=N` for shortened lessons, and every timetable endpoint takes `group=1/2` to keep only one group plus whole-class lessons. `at` accepts an ISO date-time with an offset or a local Warsaw `YYYY-MM-DDTHH:MM`. `/changes` needs the plan watcher with a persistent snapshot, so it stays empty on Vercel.
 

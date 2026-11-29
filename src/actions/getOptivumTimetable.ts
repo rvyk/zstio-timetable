@@ -11,6 +11,7 @@ import { getOptivumList } from "./getOptivumList";
 export const getOptivumTimetable = async (
   type: OptivumTimetable["type"],
   index: string,
+  fresh = false,
 ): Promise<OptivumTimetable> => {
   const timetablePrefixes: Record<OptivumTimetable["type"], string> = {
     class: "o",
@@ -36,7 +37,7 @@ export const getOptivumTimetable = async (
     lastUpdated: "Brak danych",
   });
 
-  const listPromise = getOptivumList();
+  const listPromise = getOptivumList(fresh);
 
   if (!sanitizedIndex) {
     const list = await listPromise;
@@ -51,12 +52,12 @@ export const getOptivumTimetable = async (
     }
 
     const url = joinDataSourcePath(baseUrl, `plany/${timetableId}.html`);
-    const response = await fetch(url, {
-      next: {
-        revalidate: REVALIDATE_TIME,
-        tags: [TIMETABLE_TAG],
-      },
-    });
+    const response = await fetch(
+      url,
+      fresh
+        ? { cache: "no-store" }
+        : { next: { revalidate: REVALIDATE_TIME, tags: [TIMETABLE_TAG] } },
+    );
 
     if (!response.ok) {
       throw new Error(
