@@ -7,7 +7,7 @@ import { TimetableList } from "@majusss/timetable-parser";
 
 const EMPTY_LIST: List = { classes: [], teachers: [], rooms: [] };
 
-export const getOptivumList = async (): Promise<List> => {
+export const getOptivumList = async (fresh = false): Promise<List> => {
   try {
     const baseUrl = getTimetableBaseUrl();
     if (!baseUrl) {
@@ -15,12 +15,12 @@ export const getOptivumList = async (): Promise<List> => {
     }
 
     const url = joinDataSourcePath(baseUrl, "lista.html");
-    const response = await fetch(url, {
-      next: {
-        revalidate: REVALIDATE_TIME,
-        tags: [TIMETABLE_TAG],
-      },
-    });
+    const response = await fetch(
+      url,
+      fresh
+        ? { cache: "no-store" }
+        : { next: { revalidate: REVALIDATE_TIME, tags: [TIMETABLE_TAG] } },
+    );
     if (!response.ok) {
       throw new Error(
         `Błąd pobierania listy planów (${response.status} ${response.statusText})`,

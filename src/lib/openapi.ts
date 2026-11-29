@@ -114,7 +114,7 @@ export const openApiSpec = () => ({
     description: [
       `Public, read-only JSON API for the timetable of ${SCHOOL_NAME}.`,
       "",
-      "Data is scraped from the school's Optivum (UONET) timetable. Upstream pages are cached for 15 minutes; responses carry `Cache-Control` (browsers 60 s, shared caches 15 min, date-relative answers 1 min, live ones `no-store`) and a weak `ETag`, so polling with `If-None-Match` returns `304`. No API key is needed and CORS is open to every origin.",
+      "Data is scraped from the school's Optivum (UONET) timetable. Upstream pages are cached for two hours; responses carry `Cache-Control` (browsers 60 s, shared caches 15 min, date-relative answers 1 min, live ones `no-store`) and a weak `ETag`, so polling with `If-None-Match` returns `304`. No API key is needed and CORS is open to every origin.",
       "",
       "**Conventions**",
       "- A timetable is addressed by `type` (`class`, `teacher`, `room`) and its numeric Optivum `id`. Get both from `/api/v1/timetables` or `/api/v1/search`.",
@@ -416,7 +416,7 @@ export const openApiSpec = () => ({
       "getNews",
       ["School"],
       "School news",
-      "Latest posts from the school website, cached for 15 minutes.",
+      "Latest posts from the school website, cached for two hours.",
       [
         {
           name: "limit",

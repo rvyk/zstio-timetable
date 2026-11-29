@@ -1,6 +1,6 @@
 import { TableHour } from "@majusss/timetable-parser";
 
-export const REVALIDATE_TIME = 900;
+export const REVALIDATE_TIME = 7200;
 
 export const TIMETABLE_TAG = "timetable";
 

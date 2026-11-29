@@ -46,7 +46,7 @@ Nowoczesna i odświeżona aplikacja planu lekcji dla Zespołu Szkół Techniczny
 
 ## 🔌 Publiczne API
 
-Pod `/api/v1` działa JSON-owe API tylko do odczytu. Nie wymaga klucza, CORS jest otwarty dla każdej domeny, a dane ze szkoły są cache'owane przez 15 minut jak reszta aplikacji. Odpowiedzi mają `ETag`, więc odpytywanie z `If-None-Match` dostaje tanie `304`. Pełna dokumentacja powstaje ze specyfikacji OpenAPI 3.1, wersja interaktywna jest pod `/api/v1/docs`.
+Pod `/api/v1` działa JSON-owe API tylko do odczytu. Nie wymaga klucza, CORS jest otwarty dla każdej domeny, a dane ze szkoły są cache'owane przez dwie godziny jak reszta aplikacji. Odpowiedzi mają `ETag`, więc odpytywanie z `If-None-Match` dostaje tanie `304`. Pełna dokumentacja powstaje ze specyfikacji OpenAPI 3.1, wersja interaktywna jest pod `/api/v1/docs`.
 
 `type` to `class`, `teacher` albo `room`, `id` to numeryczny identyfikator Optivum z `/api/v1/timetables`. `day` przyjmuje `0`-`6` (od poniedziałku), angielskie nazwy dni, `today` i `tomorrow`. Endpointy planu, dnia, `now` i `hours` przyjmują też `hours=short` albo `hours=custom&shortenFrom=N` dla skróconych lekcji, a każdy endpoint planu przyjmuje `group=1/2`, który zostawia jedną grupę i lekcje całej klasy. `at` przyjmuje datę ISO z offsetem albo lokalny czas warszawski `YYYY-MM-DDTHH:MM`. `/changes` wymaga watchera planu z trwałym snapshotem, więc na Vercelu jest puste.
 

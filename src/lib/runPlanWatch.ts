@@ -154,7 +154,7 @@ export const runPlanWatch = async () => {
   const isFirstRun = Object.keys(stored.grids).length === 0;
 
   const [probe, stamp] = await Promise.all([
-    getOptivumTimetable("class", stored.probe),
+    getOptivumTimetable("class", stored.probe, true),
     probeStamp(stored.probe),
   ]);
 
@@ -193,7 +193,7 @@ export const runPlanWatch = async () => {
   for (let i = 0; i < targets.length; i += CONCURRENCY) {
     await Promise.all(
       targets.slice(i, i + CONCURRENCY).map(async ({ type, value }) => {
-        const timetable = await getOptivumTimetable(type, value);
+        const timetable = await getOptivumTimetable(type, value, true);
         const grid = planGrid(timetable.lessons);
 
         if (!grid.some((day) => day.some(Boolean))) return;
